@@ -1,0 +1,10 @@
+Download the dataset from Kaggle (free account needed):
+https://www.kaggle.com/datasets/manashjyotiborah/top-10000-movies-hosted-on-tmdb
+
+Unzip it and copy these 4 files into this folder
+(the same folder as movie_recommender.py / movie_recommender.ipynb):
+
+  movies_dataset.csv
+  cast_dataset.csv
+  crew_dataset.csv
+  keywords_dataframe.csv
