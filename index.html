@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reelmatch – discover movies like the ones you love</title>
+  <meta name="description" content="Name a film you love and get similar movies, matched by plot, genre, cast and director.">
+  <meta name="theme-color" content="#0d0c0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='black' stroke='%23ffb067' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,200..600;1,200..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top">
+    <a class="brand" href="#top">REELMATCH</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#top">Home</a>
+      <a href="#popular">Popular</a>
+      <a href="#browse">Browse</a>
+      <a href="#watchlist">Watchlist <span id="wcount" class="count" hidden></span></a>
+    </nav>
+    <!-- TODO: replace with your repository URL -->
+    <a class="outline gh" id="github" href="https://github.com/YOUR-USERNAME/movie-recommendation-system" target="_blank" rel="noopener">
+      <span>Source on GitHub</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hole" aria-hidden="true"><i class="glow"></i><i class="disk"></i><i class="orb"></i><i class="arc"></i><i class="arc low"></i><i class="front"></i><i class="moon"></i></div>
+      <div class="hero-copy">
+        <h1>Discover, Decide <em>&amp; Enjoy</em></h1>
+        <p class="lede">Name a film you love. We’ll find movies like it by plot, genre, cast and director.</p>
+        <form class="search glass" id="form" role="search" autocomplete="off">
+          <label class="sr" for="q">Movie title</label>
+          <input id="q" type="text" placeholder="Try Interstellar" spellcheck="false"
+                 role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" disabled>
+          <button type="submit" id="go" disabled>Find similar</button>
+          <ul id="suggest" class="suggest glass" role="listbox" hidden></ul>
+        </form>
+        <div class="picks" id="picks" aria-label="Quick picks"></div>
+        <p class="status" id="status" role="status" aria-live="polite">Loading movies…</p>
+      </div>
+    </section>
+
+    <section class="block results" id="results" aria-live="polite" hidden></section>
+
+    <section class="block" id="popular">
+      <h2 class="sec">Popular now</h2>
+      <div class="row" id="popRow"></div>
+      <h2 class="sec">New releases</h2>
+      <div class="row" id="newRow"></div>
+    </section>
+
+    <section class="browse" id="browse">
+      <h2 class="sec">Browse by genre</h2>
+      <div class="stage">
+      <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+      <form class="filters glass" id="filters" autocomplete="off">
+        <h3>Filter movies</h3>
+        <label class="sr" for="fGenre">Genre</label>
+        <select id="fGenre"><option value="">Choose a genre</option></select>
+        <label class="sr" for="fYear">Year</label>
+        <select id="fYear"><option value="">Choose a year</option></select>
+        <label class="sr" for="fActor">Actor or actress</label>
+        <input id="fActor" list="actors" placeholder="Choose an actor/actress">
+        <datalist id="actors"></datalist>
+        <label class="sr" for="fDir">Director</label>
+        <input id="fDir" list="directors" placeholder="Choose a director">
+        <datalist id="directors"></datalist>
+        <button type="submit" class="solid">Show movies</button>
+      </form>
+      </div>
+      <div class="block found" id="found" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="block" id="watchlist">
+      <h2 class="sec">Your watchlist</h2>
+      <div id="wlist"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <p class="brand">REELMATCH</p>
+      <p>Reelmatch suggests movies similar to ones you already like, using a TF-IDF and cosine-similarity model over 9,937 popular films.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/YOUR-USERNAME/movie-recommendation-system" target="_blank" rel="noopener" id="github2">Source code on GitHub</a></p>
+      <p>Movie data from TMDB. Not affiliated with TMDB. Your watchlist is saved only in this browser.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
